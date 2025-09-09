@@ -1,0 +1,856 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+<title>Báo chánh quyền liền đi</title>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  /* ========== Reset & base ========== */
+  :root{
+    --bg1: #fffaf0;
+    --bg2: #fff2d6;
+    --accent: #d97706;
+    --muted: #6b4a1a;
+    --card: #fffdf7;
+    --glass: rgba(255,255,255,0.6);
+    --radius: 14px;
+  }
+   /* ====== Chèn CSS font chữ đẹp & line-height ====== */
+  html, body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  line-height: 1.5;
+  font-size: 16px;
+  color: var(--muted);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+html, body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  direction: ltr; /* ép chiều chữ left-to-right */
+  unicode-bidi: normal;
+}
+
+  h1,h4{
+    font-family: 'Inter', sans-serif; 
+    font-weight:700; 
+    color:#4b2e09; 
+  }
+  small,.small{ font-size:0.85rem; color:#8a5a2a; }
+  button{ font-family: inherit; font-weight:600; cursor:pointer; transition:0.2s; }
+  .typewriter{ font-family: "Courier New", monospace; font-size:16px; line-height:1.5; }
+
+  @media (max-width:520px){
+    .draggable{ width:72px; height:72px; font-size:32px; }
+    .dropzone{ height:140px; font-size:14px; }
+    .paper{ padding:12px; }
+    .wrap{ gap:10px; }
+  }
+  *{box-sizing:border-box}
+  html,body{height:100%;margin:0;font-family: -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,"Noto Sans",sans-serif; background:linear-gradient(180deg,var(--bg1),var(--bg2)); color:var(--muted); -webkit-font-smoothing:antialiased; -webkit-text-size-adjust:100%;}
+  button{font-family:inherit}
+  .wrap{max-width:1100px;margin:16px auto;padding:14px;display:grid;grid-template-columns:1fr 360px;gap:16px;border-radius:var(--radius);backdrop-filter: blur(4px);background:linear-gradient(180deg, rgba(255,255,255,0.88), rgba(255,250,240,0.88));box-shadow:0 10px 40px rgba(98,70,36,0.08)}
+  @media (max-width:980px){ .wrap{grid-template-columns:1fr;padding:12px} .right{order:2} }
+
+  header{grid-column:1/-1;display:flex;align-items:baseline;justify-content:space-between;gap:12px}
+  h1{margin:0;font-size:18px}
+  .lead{margin:0;color:#8a5a2a;font-size:13px}
+
+  /* Left stage */
+  .stage{padding:12px;border-radius:12px;background:linear-gradient(180deg,#fffef9,#fff7ea);border:1px solid rgba(0,0,0,0.03);min-height:640px;position:relative;overflow:hidden}
+  .menu{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+  .menu button{padding:8px 12px;border-radius:10px;border:1px solid rgba(0,0,0,0.05);background:transparent;cursor:pointer;font-weight:700;color:var(--muted)}
+  .menu button.active{background:linear-gradient(90deg,#ffd54a,#ffb300);color:#4b2e09;box-shadow:0 6px 10px rgba(234,179,8,0.12)}
+  .paper{max-width:820px;margin:0 auto;background:var(--card);padding:14px;border-radius:12px;border:1px solid rgba(0,0,0,0.04);box-shadow:0 8px 22px rgba(0,0,0,0.04)}
+  .gov-header{font-weight:900;text-align:center}
+  .gov-sub{font-size:13px;text-align:center;color:#8a5a2a;margin-bottom:8px}
+  .gov-meta{display:flex;justify-content:space-between;font-size:13px;color:#7b4b1a;margin-bottom:8px}
+  .gov-section{margin:8px 0;padding:10px;border-radius:10px;background:linear-gradient(180deg,#fff8ec,#fffdf7);border:1px solid rgba(0,0,0,0.03)}
+  .small{font-size:13px;color:#8a5a2a}
+
+  .dropzone{height:160px;border-radius:12px;border:2px dashed rgba(167,117,10,0.12);display:flex;align-items:center;justify-content:center;background:linear-gradient(180deg,#fff,#fff8ec)}
+  .draggable{width:92px;height:92px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:40px;cursor:grab;background:linear-gradient(180deg,#fffbf0,#fff3d9);box-shadow:0 10px 18px rgba(0,0,0,0.05);user-select:none}
+
+  .typewriter{font-family: "Courier New", monospace; white-space:pre-wrap; word-break:break-word; font-size:16px; color:var(--muted); min-height:64px; padding:8px; border-radius:8px; background:#fffdf8; border:1px solid rgba(0,0,0,0.03)}
+  .stamped{position:absolute;left:50%;top:44%;transform:translate(-50%,-50%) scale(0);width:160px;height:160px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle,#ff6b6b,#e63946);color:white;font-weight:900;font-size:18px;opacity:0;box-shadow:0 14px 30px rgba(230,80,80,0.18);transition:transform .36s,opacity .36s}
+  .stamped.show{transform:translate(-50%,-50%) scale(1);opacity:0.96}
+
+  /* Right panel */
+  .right{padding:12px;background:linear-gradient(180deg,#fffef8,#fff7ea);border-radius:12px;border:1px solid rgba(0,0,0,0.03)}
+  .right h4{margin:6px 0 10px 0}
+  .controls{display:flex;gap:8px;flex-wrap:wrap}
+  .controls button{padding:8px 12px;border-radius:10px;border:1px solid rgba(0,0,0,0.04);background:#fff;cursor:pointer;font-weight:700}
+  .currentMsg{min-height:140px;padding:10px;border-radius:10px;background:linear-gradient(180deg,#fff8ec,#fffdf7);border:1px solid rgba(0,0,0,0.03);margin-top:8px;color:#5b3a22}
+
+  /* flowers/emojis */
+  .flowers{position:fixed;inset:0;pointer-events:none;z-index:120;overflow:hidden}
+  .emoji{position:absolute;font-size:26px;animation:emojiFall linear forwards}
+  @keyframes emojiFall{0%{transform:translateY(-20vh) rotate(0deg);opacity:0}10%{opacity:1}100%{transform:translateY(110vh) rotate(360deg);opacity:0}}
+
+  /* footer */
+  footer{grid-column:1/-1;text-align:center;color:#7b4b1a;padding-top:6px}
+
+  /* mobile improvements */
+  @media (max-width:520px){
+    .draggable{width:76px;height:76px;font-size:34px}
+    .dropzone{height:140px}
+    .paper{padding:12px}
+    .wrap{gap:10px}
+  }
+
+  /* small helpers */
+  .primary{background:linear-gradient(90deg,#ffd54a,#ffb300);border:none;color:#4b2e09;padding:10px 12px;border-radius:10px;font-weight:800;cursor:pointer}
+  .muted{color:#8a5a2a}
+  .envelope {
+  width: 100px;
+  height: 80px;
+  border-radius: 8px;
+  background: linear-gradient(180deg, #fff7e6, #ffe0b2);
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.4s ease, box-shadow 0.4s ease;
+}
+
+.envelope.opening {
+  transform: scale(1.2) rotateX(20deg);
+  box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+}
+
+.paper-content {
+  margin-top: 12px;
+  min-height: 64px;
+  padding: 10px;
+  border-radius: 8px;
+  background: #fffdf8;
+  border: 1px solid rgba(0,0,0,0.1);
+  font-family: "Courier New", monospace;
+  font-size: 15px;
+  color: #5a3e1b;
+  opacity: 0;
+  transition: opacity 0.6s ease;
+}
+
+.paper-content.show {
+  opacity: 1;
+}
+.envelope {
+  width: 100px;
+  height: 80px;
+  border-radius: 8px;
+  background: linear-gradient(180deg, #fff7e6, #ffe0b2);
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.4s ease, box-shadow 0.4s ease;
+}
+
+.envelope.opening {
+  transform: scale(1.2) rotateX(20deg);
+  box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+}
+
+.paper-content {
+  margin-top: 12px;
+  min-height: 64px;
+  padding: 10px;
+  border-radius: 8px;
+  background: #fffdf8;
+  border: 1px solid rgba(0,0,0,0.1);
+  font-family: "Courier New", monospace;
+  font-size: 15px;
+  color: #5a3e1b;
+  opacity: 0;
+  transition: opacity 0.6s ease;
+}
+
+.paper-content.show {
+  opacity: 1;
+}
+.paper-content {
+  padding: 12px 16px;
+  border: 1px solid #f0e6d2;
+  border-radius: 8px;
+  background-color: #fff8f0;
+  min-height: 80px;
+  margin-top: 14px;
+  line-height: 1.6; /* khoảng cách dòng */
+  white-space: pre-wrap; /* giữ xuống dòng */
+}
+
+.stamped {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 28px;
+  pointer-events: none;
+  animation: stampPop 0.5s ease forwards;
+}
+
+@keyframes stampPop {
+  0% { transform: translate(-50%, -50%) scale(0.2); opacity: 0; }
+  50% { transform: translate(-50%, -50%) scale(1.2); opacity: 1; }
+  100% { transform: translate(-50%, -50%) scale(1); }
+}
+
+</style>
+</head>
+<body>
+
+<div class="wrap" role="application" aria-label="Mini Game UBND Crush">
+  <header>
+    <div>
+      <h1>🌻 Báo chánh quyền liền điiii</h1>
+      
+    </div>
+    <div style="text-align:right">
+      <div style="margin-bottom:8px">Màn: <strong id="stageLabel">1</strong>/5</div>
+      <div style="display:flex;gap:8px;justify-content:flex-end">
+        <button id="musicBtn" aria-pressed="false">🎵 Bật nhạc</button>
+        <button id="resetBtn" title="Làm lại màn hiện tại">🔁 Làm lại</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- LEFT: interactive -->
+  <main class="stage" id="stageArea" aria-live="polite">
+    <div class="menu" id="menu">
+      <button class="active" data-stage="1">1. Nộp hồ sơ</button>
+      <button data-stage="2">2. Đóng dấu</button>
+      <button data-stage="3">3. Soạn công văn</button>
+      <button data-stage="4">4. Bốc hồ sơ</button>
+      <button data-stage="5">5. Ký duyệt</button>
+    </div>
+
+    <div class="paper" id="paper" role="region" aria-label="Nội dung màn">
+      <!-- content injected here -->
+    </div>
+
+    <div class="stamped" id="stampedMark" aria-hidden="true">ĐÃ TIẾP NHẬN</div>
+  </main>
+
+  <!-- RIGHT: controls + message -->
+  <aside class="right" aria-label="Bảng điều khiển">
+    <h4>Hướng dẫn & Lời hiện tại</h4>
+    <div class="small">1–5 để chuyển màn nhanh. Nhấn "Bật nhạc" để bật nhạc nền</div>
+
+    <div class="controls" style="margin-top:12px">
+      <button id="copyBtn">📋 Copy</button>
+      <button id="shareBtn">📤 Share</button>
+      <button id="nextBtn">➡️ Sang màn</button>
+    </div>
+
+    <div class="currentMsg" id="currentMsg">Lời sẽ hiện ở đây sau khi chị tương tác — em nộp hồ sơ cho chị nhé.</div>
+  </aside>
+
+  <footer>Muốn thay theme/màu hoặc thêm câu thính khác, em nói chị cập nhật ngay 🌻</footer>
+</div>
+
+<div class="flowers" id="flowers" aria-hidden="true"></div>
+
+<!-- Audio (place nhac.mp3 in same folder) -->
+<audio id="bgMusic" src="nhac.mp4" loop playsinline preload="none"></audio>
+<audio id="stampSound" src="" preload="none"></audio>
+
+<script>
+/* ============================
+   FULL "UBND Deluxe" — JS
+   - 5 stages
+   - 8 messages per stage (random)
+   - typewriter effect
+   - emoji rain + stamped effect
+   - responsive-friendly and iOS-considerate
+   ============================ */
+
+/* ========== Content: 8 messages per stage ========== */
+const content = {
+  submit: [
+    "Kính gửi: Ủy ban Nhân dân trái tim chị. Em kính trình: Đơn xin thích chị — kính mong chị xem xét.",
+    "Đơn xin xét duyệt: Em đã nộp hồ sơ tình cảm chính thức — tài liệu kèm: nụ cười chị.",
+    "Báo cáo: Trong giờ học em học em nghiêm túc, ngoài giờ em chỉ nghĩ đến chị — đề nghị được chấp thuận.",
+    "Thông báo nội bộ: Tình trạng em — 'đang mê', nguyên nhân: chị xuất hiện.",
+    "Tài liệu đính kèm: Một bản photo trái tim em (đã đóng dấu 'tuyệt mật').",
+    "Báo cáo nhanh: Mức độ thích chị tăng theo số lần chị mỉm cười mỗi ngày.",
+    "Đề nghị: Xem xét phê duyệt em trở thành 'người ưu tiên' được tặng nụ cười của chị.",
+    "Thuyết minh: Nguồn vốn cho dự án 'mê chị' là trái tim em, ngân sách vô hạn."
+  ],
+  stamp: [
+    "Quyết định sơ bộ: Hồ sơ tình cảm đã được tiếp nhận — chờ bước ký duyệt sau.",
+    "Xác nhận: Em được phép mê chị công khai không cho em cũng khai .",
+    "Thông báo: Mọi dự án khác tạm hoãn — ưu tiên cho dự án 'thích chị'.",
+    "Kết luận: Chị là nguồn năng lượng chính cho mọi nụ cười của em.",
+    "Ghi chú: Hồ sơ hợp lệ theo nghị định rung động số 1412/EM THÍCH CHỊ.",
+    "Thông tư: Trong mọi tình huống, em sẽ báo cáo tình trạng nhớ chị mỗi ngày.",
+    "Biện pháp tạm thời: Giao phòng tình cảm theo dõi mức độ mê chị của em.",
+    "Lưu ý: Mọi thay đổi đều sẽ báo cáo trước với chị để nhận ý kiến."
+  ],
+  draft: [
+    "Công văn khẩn: Từ khi chị xuất hiện, tim em liên tục họp bất thường vào buổi tối.",
+    "Báo cáo nhanh: Nụ cười của chị khiến em mất tập trung 100% — đề nghị có biện pháp phòng ngừa.",
+    "Thông báo dự án: Dự án 'Đi chơi trung thu với em' được phê duyệt về mặt ý định.",
+    "Gợi ý văn bản: Em xin phép trình bày bằng thơ: 'Mặt trời có mặt trời, còn em có chị'.",
+    "Văn bản tóm tắt: Em cam kết nộp tình cảm 100% và chịu trách nhiệm mọi hậu quả.",
+    "Khẩn: Tài liệu mật kèm theo — danh sách các ngày em nhớ chị (đã đánh dấu đỏ).",
+    "Công văn nội bộ: Em xin bổ sung chị vào biên chế 'Người được ưu tiên nhớ'.",
+    "Thông cáo: Nếu có thể, xin chị cho em một nụ cười làm bằng chứng hợp lệ."
+  ],
+  secret: [
+    "Tài liệu mật: Một bản photo trái tim em — ĐÃ KHẮC TÊN CHỊ.",
+    "Hồ sơ phụ lục: Lịch 'nhớ chị' hàng tháng — đã cập nhật.",
+    "Báo cáo bảo mật: Mọi tài liệu về chị được lưu ở mục 'tuyệt mật' trong tim em.",
+    "Ghi chú cá nhân: Danh sách lý do em thích chị — dày hơn sổ tay.",
+    "Bảng kê: Những ngày em đã cố gắng không nhìn chị (dù thất bại).",
+    "Biên bản kèm: Mỗi lần chị cười có thể kích hoạt trạng thái 'tan chảy'.",
+    "Văn kiện kèm: Kế hoạch tặng hoa hướng dương vào ngày đặc biệt (đang chờ duyệt).",
+    "Tài liệu minh chứng: Ảnh chụp nụ cười chị — lưu trong mục 'đáng nhớ'."
+  ],
+  decision: [
+    "Điều 1: Công nhận chị là nguồn năng lượng chính cho mọi nụ cười của em.",
+    "Điều 2: Em được quyền mê chị công khai, trong thời gian sắp tới.",
+    "Điều 3: Em chịu trách nhiệm về hậu quả — là ngày nào cũng nhớ chị.",
+    "Điều 4: Quyết định có hiệu lực kể từ ngày chị xuất hiện trong đời em.",
+    "Quyết nghị: Giao phòng thi vị tổ chức lễ nho nhỏ tặng hoa cho chị.",
+    "Thông báo: Văn bản này có giá trị về mặt tinh thần, hiệu lực lâu dài.",
+    "Chỉ thị: Nếu chị mỉm cười, mọi công tác của em sẽ tiến hành thuận lợi hơn.",
+    "Nghị quyết: Nếu có phép tắc, em sẽ xin tặng 1 nụ cười mỗi ngày cho chị."
+  ]
+};
+// copy dữ liệu gốc ra queue để xài
+let queues = {
+  submit: [...content.submit],
+  stamp: [...content.stamp],
+  draft: [...content.draft],
+  secret: [...content.secret],
+  decision: [...content.decision]
+};
+
+// hàm rút 1 câu duy nhất, không lặp lại
+function nextMsg(type) {
+  if (queues[type].length === 0) return null; // hết câu
+  const index = Math.floor(Math.random() * queues[type].length);
+  const msg = queues[type][index];
+  queues[type].splice(index, 1); // xoá câu đã dùng
+  return msg;
+}
+
+/* ========== State & DOM refs ========== */
+let stage = 1;
+const totalStages = 5;
+const stageLabel = document.getElementById('stageLabel');
+const menuButtons = document.querySelectorAll('.menu button');
+const paper = document.getElementById('paper');
+const currentMsg = document.getElementById('currentMsg');
+const flowers = document.getElementById('flowers');
+const bgMusic = document.getElementById('bgMusic');
+const stampedMark = document.getElementById('stampedMark');
+
+/* ========== Helpers ========== */
+function rand(arr){ return arr[Math.floor(Math.random()*arr.length)]; }
+function setCurrentMsg(txt){ currentMsg.innerText = txt; }
+
+/* Typewriter effect: returns a Promise to await completion */
+function typeWriter(text, targetEl, speed = 30){
+  return new Promise((resolve) => {
+    let i = 0;
+    targetEl.innerText = "";
+    // allow skipping: clicking targetEl will fill instantly
+    const listener = () => {
+      targetEl.innerText = text;
+      targetEl.removeEventListener('click', listener);
+      resolve();
+    };
+    targetEl.addEventListener('click', listener);
+    function step(){
+      if(i < text.length){
+        targetEl.innerText += text.charAt(i);
+        i++;
+        setTimeout(step, speed);
+      } else {
+        targetEl.removeEventListener('click', listener);
+        resolve();
+      }
+    }
+    step();
+  });
+}
+
+/* Emoji rain (types: 'sunflower','heart','stamp') */
+function emojiRain(count = 30, type = 'sunflower'){
+  const map = { sunflower: '🌻', heart: '💖', stamp: '🟥' };
+  const symbol = map[type] || '🌻';
+  for(let i=0;i<count;i++){
+    const el = document.createElement('div');
+    el.className = 'emoji';
+    el.style.left = (Math.random()*100) + 'vw';
+    el.style.fontSize = (14 + Math.random()*28) + 'px';
+    el.style.animationDuration = (3 + Math.random()*5) + 's';
+    el.style.animationDelay = (Math.random()*0.8) + 's';
+    el.innerText = symbol;
+    flowers.appendChild(el);
+    // remove after animation
+    setTimeout(()=> { el.remove(); }, 9000);
+  }
+}
+
+/* stamped effect */
+function showStamped(){
+  stampedMark.classList.add('show');
+  setTimeout(()=> stampedMark.classList.remove('show'), 2600);
+}
+
+/* spawn confetti-like sunflowers (final) */
+function spawnSunflowers(n = 50){
+  emojiRain(n, 'sunflower');
+}
+
+/* ========== Stage navigation ========== */
+menuButtons.forEach(btn => {
+  btn.addEventListener('click', () => {
+    menuButtons.forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    const s = Number(btn.dataset.stage);
+    goToStage(s);
+  });
+});
+
+/* keyboard quick nav */
+document.addEventListener('keydown', (e) => {
+  if(e.key >= '1' && e.key <= '5') goToStage(Number(e.key));
+});
+
+/* Next button in right panel */
+document.getElementById('nextBtn').addEventListener('click', () => {
+  const next = stage === totalStages ? 1 : stage + 1;
+  goToStage(next);
+});
+
+/* Copy / Share */
+document.getElementById('copyBtn').addEventListener('click', () => {
+  const txt = currentMsg.innerText.trim();
+  if(!txt){ alert('Chưa có thông điệp để copy'); return; }
+  navigator.clipboard.writeText(txt).then(()=> alert('Đã copy thông điệp ✨')).catch(()=> alert('Copy không thành công'));
+});
+document.getElementById('shareBtn').addEventListener('click', async () => {
+  const txt = currentMsg.innerText.trim();
+  if(!txt){ alert('Chưa có thông điệp để chia sẻ'); return; }
+  if(navigator.share){
+    try{ await navigator.share({ title: 'Công văn thính', text: txt }); }catch(e){}
+  } else {
+    navigator.clipboard.writeText(txt);
+    alert('Thiết bị không hỗ trợ share — đã copy thay em');
+  }
+});
+
+/* Music button */
+document.getElementById('musicBtn').addEventListener('click', async function(){
+  try{
+    if(bgMusic.paused){ await bgMusic.play(); this.innerText = '⏸ Tắt nhạc'; this.setAttribute('aria-pressed','true'); }
+    else { bgMusic.pause(); this.innerText = '🎵 Bật nhạc'; this.setAttribute('aria-pressed','false'); }
+  } catch(e){
+    alert('Trình duyệt chặn autoplay — bấm lại để cho phép phát nhạc');
+  }
+});
+document.body.addEventListener('click', () => { bgMusic.play().catch(()=>{}); }, {once:true});
+document.body.addEventListener('touchstart', () => { bgMusic.play().catch(()=>{}); }, {once:true});
+
+/* Reset button */
+document.getElementById('resetBtn').addEventListener('click', () => {
+  goToStage(stage);
+  setCurrentMsg('Đã làm lại màn hiện tại.');
+});
+
+/* initial stage */
+goToStage(1);
+
+/* ========== STAGE RENDERERS ========== */
+async function goToStage(n){
+  stage = n;
+  stageLabel.innerText = `${stage}`;
+  setCurrentMsg('Làm thao tác ở màn để hiển thị thông điệp (gõ chữ).');
+  renderStage();
+}
+
+function renderStage(){
+  paper.innerHTML = '';
+  stampedMark.classList.remove('show');
+
+  if(stage === 1) renderStage1();
+  if(stage === 2) renderStage2();
+  if(stage === 3) renderStage3();
+  if(stage === 4) renderStage4();
+  if(stage === 5) renderStage5();
+}
+/* -------- Stage 1: Nộp hồ sơ (document prefilled; drag to submit) -------- */
+function renderStage1() {
+  const html = `
+    <div class="gov-header">CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM</div>
+    <div class="gov-sub">Độc lập – Tự do – Hạnh phúc</div>
+    <div class="gov-meta"><div>ỦY BAN NHÂN DÂN TRÁI TIM CHỊ</div><div>Số: 1412/UBND-TT</div></div>
+
+    <div class="gov-section" aria-live="polite">
+      <h4>ĐƠN XIN XÉT DUYỆT TÌNH CẢM</h4>
+      <div class="typewriter" id="twSubmit">Kéo hồ sơ vào đây hoặc nhấn "Nộp nhanh" để gửi thông điệp...</div>
+
+      <div style="display:flex;gap:12px;align-items:center;margin-top:12px;flex-wrap:wrap">
+        <div class="draggable" id="dragFolder" draggable="true" aria-grabbed="false">📂</div>
+        <div class="dropzone" id="submitDrop">Kéo hồ sơ vào đây để nộp</div>
+        <div style="margin-left:auto">
+          <button class="primary" id="btnSubmitQuick">📑 Nộp nhanh</button>
+        </div>
+      </div>
+    </div>
+  `;
+  paper.innerHTML = html;
+
+  const drag = document.getElementById('dragFolder');
+  const drop = document.getElementById('submitDrop');
+  const tw = document.getElementById('twSubmit');
+  const btnQuick = document.getElementById('btnSubmitQuick');
+  const currentMsg = document.getElementById('currentMsg'); // bảng bên phải lưu lại tất cả thông điệp
+
+  // --- khởi tạo queue theo thứ tự, đảm bảo không ngẫu nhiên ---
+  if (!window.submitQueue) window.submitQueue = Array.from(content.submit);
+
+  function checkQueue() {
+    if (!submitQueue || submitQueue.length === 0) {
+      btnQuick.disabled = true;
+      drag.style.opacity = 0.5;
+      drag.style.pointerEvents = 'none';
+      drop.innerText = "Đã nộp hết hồ sơ!";
+    }
+  }
+
+  async function submitMsg(targetEl) {
+    if (!submitQueue || submitQueue.length === 0) {
+      alert("Không còn thông điệp để nộp!");
+      return;
+    }
+
+    // --- luôn lấy phần tử đầu tiên trong queue (theo thứ tự) ---
+    const msg = submitQueue.shift();
+
+    // --- hiệu ứng typewriter ---
+    await typeWriter(msg, targetEl, 9);
+
+    // --- append thông điệp vào bảng bên phải để đọc lại ---
+    const p = document.createElement('p');
+    p.innerText = "• " + msg;
+    currentMsg.appendChild(p);
+
+    setCurrentMsg(msg);
+
+    // --- hiệu ứng emoji rain ---
+    emojiRain(12, 'heart');
+
+    // --- thông báo nhỏ ---
+    showToastSmall('Hồ sơ đã được tiếp nhận — chờ đóng dấu');
+
+    checkQueue();
+  }
+
+  // --- handle drag/drop ---
+  drag.addEventListener('dragstart', e => e.dataTransfer.setData('text', 'folder'));
+  drop.addEventListener('dragover', e => e.preventDefault());
+  drop.addEventListener('drop', async () => { await submitMsg(tw); });
+
+  // --- nút nộp nhanh ---
+  btnQuick.addEventListener('click', async () => { await submitMsg(tw); });
+
+  checkQueue();
+}
+
+/* -------- Stage 2: Đóng dấu (drag stamp or click) -------- */
+function renderStage2() {
+  const html = `
+    <h4>ĐÓNG DẤU: IN CHỮ "ĐÃ TIẾP NHẬN"</h4>
+    <div class="gov-section" aria-live="polite">
+      <div style="font-weight:800;margin-bottom:8px">GIẤY BÁO TIẾP NHẬN</div>
+      <div id="dropArea" style="height:160px;border-radius:10px;background:linear-gradient(180deg,#fff,#fff8ec);display:flex;align-items:center;justify-content:center;position:relative;border:1px dashed rgba(0,0,0,0.04)">
+        <div id="twStamp" class="typewriter">Chờ đóng dấu...</div>
+      </div>
+
+      <div style="display:flex;gap:12px;align-items:center;justify-content:center;margin-top:12px">
+        <button class="primary" id="btnStampNow">Nộp ngay</button>
+      </div>
+    </div>
+  `;
+  paper.innerHTML = html;
+
+  const btnStamp = document.getElementById('btnStampNow');
+  const dropArea = document.getElementById('dropArea');
+  const twStamp = document.getElementById('twStamp');
+
+  // --- khởi tạo queue theo thứ tự ---
+  if(!window.stampQueue) window.stampQueue = Array.from(content.stamp);
+
+  // disable stamp nếu queue hết
+  function checkQueue() {
+    if(!stampQueue || stampQueue.length === 0){
+      btnStamp.disabled = true;
+      twStamp.innerText = "Đã đóng hết thông điệp!";
+    }
+  }
+
+  async function doStamp(targetEl) {
+    if(!stampQueue || stampQueue.length === 0){
+      alert("Không còn thông điệp nào để đóng dấu!");
+      return;
+    }
+
+    // --- luôn lấy phần tử đầu tiên trong queue (theo thứ tự) ---
+    const msg = stampQueue.shift();
+
+    // phát âm thanh nếu có
+    try{ document.getElementById('stampSound').play(); } catch(e){}
+
+    // hiệu ứng typewriter
+    await typeWriter(msg, targetEl, 9);
+
+    // lưu lại thông điệp hiện tại
+    setCurrentMsg(msg);
+
+    // hiệu ứng emoji rain (nếu muốn)
+    emojiRain(12, 'stamp');
+
+    // thông báo nhỏ
+    showToastSmall('Đã đóng dấu');
+
+    checkQueue();
+  }
+
+  // handle click nút Nộp ngay
+  btnStamp.addEventListener('click', async () => { await doStamp(twStamp); });
+
+  checkQueue();
+}
+
+
+/* -------- Stage 3: Soạn công văn (typewriter theo thứ tự) -------- */
+function renderStage3() {
+  const html = `
+    <h4>SOẠN CÔNG VĂN</h4>
+    <div class="gov-section">
+      <div class="small">Nhấn "Soạn công văn" để máy thư ký gõ tự động một công văn thính (theo thứ tự).</div>
+      <div style="display:flex;gap:8px;margin-top:10px">
+        <button id="btnGen" class="primary">✍️ Soạn công văn</button>
+        <button id="btnGenAgain" class="primary">🔁 Soạn lại</button>
+      </div>
+      <div style="margin-top:12px" class="typewriter" id="twDraft">Nhấn để soạn...</div>
+    </div>
+  `;
+  paper.innerHTML = html;
+
+  const btnGen = document.getElementById('btnGen');
+  const btnGenAgain = document.getElementById('btnGenAgain');
+  const twDraft = document.getElementById('twDraft');
+
+  // --- khởi tạo queue theo thứ tự ---
+  if(!window.draftQueue) window.draftQueue = Array.from(content.draft);
+
+  function checkQueue() {
+    if(!draftQueue || draftQueue.length === 0){
+      btnGen.disabled = true;
+      btnGenAgain.disabled = true;
+      twDraft.innerText = "Đã soạn hết công văn!";
+    }
+  }
+
+  async function genDraft(targetEl, emojiType='heart', speed=28){
+    if(!draftQueue || draftQueue.length === 0){
+      alert("Không còn công văn nào để soạn!");
+      return;
+    }
+
+    // --- lấy công văn đầu tiên trong queue (theo thứ tự) ---
+    const msg = draftQueue.shift();
+
+    await typeWriter(msg, targetEl, speed);
+    setCurrentMsg(msg);
+    emojiRain(Math.floor(Math.random() * 5 + 10), emojiType);
+    checkQueue();
+  }
+
+  btnGen.addEventListener('click', async () => { await genDraft(twDraft,'heart',9); });
+  btnGenAgain.addEventListener('click', async () => { await genDraft(twDraft,'sunflower',26); });
+
+  checkQueue();
+}
+
+
+
+/* -------- Stage 4: Bốc hồ sơ (choose envelope, theo thứ tự) -------- */
+function renderStage4() {
+  const html = `
+    <h4>BỐC HỒ SƠ MAY MẮN</h4>
+    <div class="gov-section">
+      <div class="small">
+        Chọn 1 trong 3 hồ sơ để mở — mỗi hồ sơ chứa 1 thông điệp bí mật theo thứ tự.
+      </div>
+
+      <div style="display:flex; gap:16px; justify-content:center; margin-top:14px">
+        <div id="env1" class="envelope">📄 A</div>
+        <div id="env2" class="envelope">📄 B</div>
+        <div id="env3" class="envelope">📄 C</div>
+      </div>
+
+      <div id="twEnv" class="paper-content">
+        Chưa mở hồ sơ nào.
+      </div>
+    </div>
+  `;
+  paper.innerHTML = html;
+
+  // Khởi tạo queue cho mỗi hồ sơ theo thứ tự
+  let envelopes = {
+    env1: [...content.secret.slice(0,3)],
+    env2: [...content.secret.slice(3,6)],
+    env3: [...content.secret.slice(6,8)] // hồ sơ cuối có 2 thông điệp
+  };
+
+  // Hàm loại bỏ thông điệp khỏi tất cả hồ sơ
+  function removeMsgFromAll(msg) {
+    for (let key in envelopes) {
+      envelopes[key] = envelopes[key].filter(m => m !== msg);
+    }
+  }
+
+  ['env1', 'env2', 'env3'].forEach(id => {
+    const el = document.getElementById(id);
+
+    el.addEventListener('click', async () => {
+      if (!envelopes[id] || envelopes[id].length === 0) {
+        alert("Hồ sơ này đã hết thông điệp!");
+        return;
+      }
+
+      // --- Lấy thông điệp đầu tiên trong queue (theo thứ tự) ---
+      const msg = envelopes[id].shift();
+
+      // Xóa thông điệp khỏi tất cả hồ sơ
+      removeMsgFromAll(msg);
+
+      // Hiệu ứng mở
+      el.classList.add('opening');
+
+      setTimeout(async () => {
+        const tw = document.getElementById('twEnv');
+        tw.classList.add('show');
+        tw.innerHTML = ""; // xoá nội dung cũ
+
+        // tách message thành từng dòng, mỗi dòng 1 div
+        const lines = msg.split("\n");
+        for (const line of lines) {
+          const lineEl = document.createElement("div");
+          lineEl.style.marginBottom = "6px"; // cách dòng
+          tw.appendChild(lineEl);
+          await typeWriter(line, lineEl, 9);
+        }
+
+        setCurrentMsg(msg);
+        emojiRain(14, 'sunflower');
+      }, 500);
+    });
+  });
+}
+
+/* -------- Stage 5: Ký duyệt (finale, theo thứ tự) -------- */
+function renderStage5() {
+  const html = `
+    <h4>KÝ DUYỆT TÌNH CẢM</h4>
+    <div class="gov-section">
+      <div class="small">Bấm "Ban hành quyết định" để hoàn tất — mỗi lần bấm sẽ hiện 1 điều khoản theo thứ tự.</div>
+      <div style="margin-top:10px">
+        <button id="issueBtn" class="primary">📣 Ban hành quyết định</button>
+      </div>
+      <div style="margin-top:12px" id="twDecision" class="typewriter">Chưa có quyết định nào.</div>
+    </div>
+  `;
+  paper.innerHTML = html;
+
+  const btn = document.getElementById('issueBtn');
+  const tw = document.getElementById('twDecision');
+
+  // --- khởi tạo queue theo thứ tự ---
+  if(!window.decisionQueue) window.decisionQueue = Array.from(content.decision);
+
+  btn.addEventListener('click', async () => {
+    if(!decisionQueue || decisionQueue.length === 0){
+      tw.textContent = "Đã ban hành toàn bộ quyết định 💖";
+      btn.disabled = true;
+      spawnSunflowers(60);
+      emojiRain(30,'heart');
+      return;
+    }
+
+    // --- lấy điều khoản đầu tiên trong queue (theo thứ tự) ---
+    const msg = decisionQueue.shift();
+
+    await typeWriter(msg, tw, 9);
+    setCurrentMsg(msg);
+    emojiRain(12,'sunflower');
+  });
+}
+
+
+
+
+/* ========== SMALL UI helpers ========== */
+function showModal(title, html){
+  const overlay = document.getElementById('overlay');
+  const modal = document.getElementById('modal');
+  modal.innerHTML = `<h3 style="margin-top:0">${title}</h3><div style="margin-top:8px">${html}</div><div style="text-align:right;margin-top:12px"><button id="closeModal" class="primary">Đóng</button></div>`;
+  overlay.style.display = 'flex';
+  document.getElementById('closeModal').addEventListener('click', ()=> overlay.style.display='none');
+}
+
+function showToastSmall(text){
+  // simple small transient toast using alert-like but prettier
+  const t = document.createElement('div');
+  t.style.position='fixed';
+  t.style.left='50%';
+  t.style.bottom='28px';
+  t.style.transform='translateX(-50%)';
+  t.style.background='rgba(107,74,26,0.94)';
+  t.style.color='white';
+  t.style.padding='8px 12px';
+  t.style.borderRadius='12px';
+  t.style.boxShadow='0 8px 18px rgba(0,0,0,0.15)';
+  t.style.zIndex='9999';
+  t.innerText = text;
+  document.body.appendChild(t);
+  setTimeout(()=> t.style.opacity='0',1400);
+  setTimeout(()=> t.remove(),2000);
+}
+
+/* small util to remove HTML tags */
+function stripTags(html){
+  const d = document.createElement('div'); d.innerHTML = html; return d.innerText || d.textContent || '';
+}
+
+/* close overlay if clicking backdrop */
+document.getElementById('overlay').addEventListener('click', (e) => {
+  if(e.target.id === 'overlay') e.target.style.display = 'none';
+});
+
+/* ========== Finish ========== */
+/* Ensure accessibility: indicate default typed text state */
+setCurrentMsg('Sẵn sàng — chọn 1 màn và tương tác nhé. Chị chờ hồ sơ của em!');
+
+</script>
+
+<!-- Overlay modal -->
+<div id="overlay" class="overlay" style="display:none">
+  <div id="modal" class="modal" style="max-width:720px;"></div>
+</div>
+
+</body>
+</html>
